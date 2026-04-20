@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskBoard Prestige</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <section class="hero-card">
+            <div class="hero-text">
+                <p class="eyebrow">Executive Suite</p>
+                <h1>TaskBoard Prestige</h1>
+                <p class="subtitle">
+                    Gestion de tareas con estilo premium: prioridades, vencimientos,
+                    filtros inteligentes y control total.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <button id="export-btn" type="button" class="btn btn-ghost">Exportar JSON</button>
+                <button id="clear-completed-btn" type="button" class="btn btn-danger">Limpiar completadas</button>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <p>Total</p>
+                <strong id="stat-total">0</strong>
+            </article>
+            <article class="stat-card">
+                <p>Pendientes</p>
+                <strong id="stat-pending">0</strong>
+            </article>
+            <article class="stat-card">
+                <p>Completadas</p>
+                <strong id="stat-completed">0</strong>
+            </article>
+            <article class="stat-card">
+                <p>Vencidas</p>
+                <strong id="stat-overdue">0</strong>
+            </article>
+            <article class="stat-card">
+                <p>Alta prioridad</p>
+                <strong id="stat-urgent">0</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Nueva tarea premium</h2>
+            <form id="task-form" class="task-form">
+                <div class="field field-full">
+                    <label for="task-title">Titulo</label>
+                    <input id="task-title" name="title" type="text" placeholder="Ej: Entregar modulo financiero" required>
+                </div>
+
+                <div class="field field-full">
+                    <label for="task-description">Descripcion</label>
+                    <textarea id="task-description" name="description" rows="3" placeholder="Contexto y entregables clave"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="task-priority">Prioridad</label>
+                    <select id="task-priority" name="priority">
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="task-category">Categoria</label>
+                    <input id="task-category" name="category" type="text" placeholder="Ej: Operaciones">
+                </div>
+
+                <div class="field">
+                    <label for="task-due-date">Fecha limite</label>
+                    <input id="task-due-date" name="due_date" type="date">
+                </div>
+
+                <div class="field actions-field">
+                    <button id="submit-btn" type="submit" class="btn btn-primary">Guardar tarea</button>
+                </div>
+            </form>
+            <p id="message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Tablero de tareas</h2>
+                <span id="task-count" class="count-badge">0 tareas</span>
+            </div>
+
+            <div class="filters-grid">
+                <div class="field">
+                    <label for="search-input">Buscar</label>
+                    <input id="search-input" type="text" placeholder="Titulo, categoria o descripcion">
+                </div>
+                <div class="field">
+                    <label for="status-filter">Estado</label>
+                    <select id="status-filter">
+                        <option value="all" selected>Todas</option>
+                        <option value="pending">Pendientes</option>
+                        <option value="completed">Completadas</option>
+                        <option value="overdue">Vencidas</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="priority-filter">Prioridad</label>
+                    <select id="priority-filter">
+                        <option value="all" selected>Todas</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="sort-filter">Ordenar por</label>
+                    <select id="sort-filter">
+                        <option value="newest" selected>Mas nuevas</option>
+                        <option value="oldest">Mas antiguas</option>
+                        <option value="due">Fecha limite</option>
+                        <option value="priority">Prioridad</option>
+                    </select>
+                </div>
+            </div>
+
+            <ul id="task-list" class="task-list"></ul>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
